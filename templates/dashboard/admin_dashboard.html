@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Admin System Performance{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="mb-1">Administrator System Performance</h3>
+    <p class="text-muted mb-0">Live platform metrics, content validation pass rates, and ML evaluation benchmarks.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'dashboard:admin_users' %}" class="btn btn-outline-primary">Manage Users</a>
+    <a href="{% url 'dashboard:admin_knowledge_base' %}" class="btn btn-primary">Manage Knowledge Base</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="small text-muted">Total Users</div>
+      <div class="stat-value">{{ total_users }}</div>
+      <div class="small text-muted">{{ learner_count }} Learners &middot; {{ teacher_count }} Teachers &middot; {{ admin_count }} Admins</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="small text-muted">Content Generated</div>
+      <div class="stat-value">{{ total_content }}</div>
+      <div class="small text-muted">{{ pending_content }} Pending Teacher Review</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="small text-muted">Validation Pass Rate</div>
+      <div class="stat-value text-success">{{ validation_pass_rate }}%</div>
+      <div class="small text-muted">Across {{ total_content }} generated items</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="small text-muted">Avg Generation Time</div>
+      <div class="stat-value text-primary">{{ avg_gen_time }} ms</div>
+      <div class="small text-muted">{{ kb_count }} Concepts &middot; {{ question_count }} Questions</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Trained ML Evaluation Metrics (from results.json)</div>
+  <div class="card-body">
+    {% if results_data.random_forest %}
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h6>Random Forest Classifier (Learner State)</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item px-0 d-flex justify-content-between"><span>Accuracy</span><strong>{{ results_data.random_forest.accuracy }}</strong></li>
+          <li class="list-group-item px-0 d-flex justify-content-between"><span>Precision (Weighted)</span><strong>{{ results_data.random_forest.precision }}</strong></li>
+          <li class="list-group-item px-0 d-flex justify-content-between"><span>Recall (Weighted)</span><strong>{{ results_data.random_forest.recall }}</strong></li>
+          <li class="list-group-item px-0 d-flex justify-content-between"><span>F1 Score</span><strong>{{ results_data.random_forest.f1 }}</strong></li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <h6>Decision Tree Comparison &amp; Regression</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item px-0 d-flex justify-content-between"><span>Decision Tree Accuracy</span><strong>{{ results_data.decision_tree.accuracy }}</strong></li>
+          <li class="list-group-item px-0 d-flex justify-content-between"><span>Decision Tree F1</span><strong>{{ results_data.decision_tree.f1 }}</strong></li>
+          <li class="list-group-item px-0 d-flex justify-content-between"><span>Score Regressor RMSE</span><strong>{{ results_data.regression.rmse }}</strong></li>
+          <li class="list-group-item px-0 d-flex justify-content-between"><span>K-Means Clusters</span><strong>{{ results_data.kmeans_clustering.n_clusters }}</strong></li>
+        </ul>
+      </div>
+    </div>
+    {% if results_data.random_forest.confusion_matrix %}
+    <hr>
+    <h6 class="mt-3">Random Forest Confusion Matrix</h6>
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered w-auto mb-0 text-center">
+        <thead class="table-light">
+          <tr>
+            <th>True \ Pred</th>
+            {% for lbl in results_data.random_forest.labels %}
+              <th>{{ lbl }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in results_data.random_forest.confusion_matrix %}
+          <tr>
+            <th class="table-light text-start">
+              {% if forloop.counter0 == 0 %}knowledge_gap{% elif forloop.counter0 == 1 %}partially_understood{% else %}mastered{% endif %}
+            </th>
+            {% for cell in row %}
+              <td>{{ cell }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    {% else %}
+      <p class="text-muted mb-0">Run <code>python manage.py train_models</code> or <code>python evaluate.py</code> to populate ML evaluation results.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

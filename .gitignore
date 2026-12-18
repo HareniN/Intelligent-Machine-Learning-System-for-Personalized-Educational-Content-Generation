@@ -1,0 +1,22 @@
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+db.sqlite3
+.env
+ml_artifacts/*.joblib
+results.json
+confusion_matrix.png
+staticfiles/
+.pytest_cache/
+
+# Environment files
+.env.*
+!.env.example
+
+# Database files and backups
+*.sqlite3
+*.db
+
+# Local data backups
+knowledge_backup.json

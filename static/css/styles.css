@@ -1,0 +1,59 @@
+:root {
+  --sec-primary: #1d4ed8;
+  --sec-dark: #0f172a;
+  --sec-soft: #f8fafc;
+}
+
+body {
+  background-color: var(--sec-soft);
+  color: #1e293b;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.card-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--sec-dark);
+}
+
+.content-block {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+.code-example {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+
+.option-card {
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.option-card:hover {
+  border-color: var(--sec-primary);
+  background-color: #eff6ff;
+}

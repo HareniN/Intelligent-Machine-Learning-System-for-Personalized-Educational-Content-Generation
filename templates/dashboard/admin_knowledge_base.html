@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Admin - Knowledge Base CRUD{% endblock %}
+{% block content %}
+<h3 class="mb-4">Knowledge Base Management (Subjects, Topics, Concepts, Prerequisites)</h3>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-header">
+        {% if editing_obj %}Edit Concept: {{ editing_obj.concept }}{% else %}Add New Concept{% endif %}
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="save">
+          {% if editing_obj %}
+            <input type="hidden" name="knowledge_id" value="{{ editing_obj.knowledge_id }}">
+          {% endif %}
+          {% for field in form %}
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<div class="text-danger small">{{ field.errors.0 }}</div>{% endif %}
+            </div>
+          {% endfor %}
+          <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary flex-fill">Save Entry</button>
+            {% if editing_obj %}
+              <a href="{% url 'dashboard:admin_knowledge_base' %}" class="btn btn-outline-secondary">Cancel</a>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header">All Knowledge Base Entries ({{ entries|length }})</div>
+      <div class="card-body p-0">
+        <div class="table-responsive" style="max-height: 700px;">
+          <table class="table table-sm table-hover mb-0 align-middle">
+            <thead class="table-light">
+              <tr><th>Subject / Topic</th><th>Concept</th><th>Prerequisite</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              {% for e in entries %}
+              <tr>
+                <td class="small">{{ e.subject }}<div class="text-muted">{{ e.topic }}</div></td>
+                <td><strong>{{ e.concept }}</strong></td>
+                <td class="small">{{ e.prerequisite.concept|default:"None" }}</td>
+                <td class="text-nowrap">
+                  <a href="?edit={{ e.knowledge_id }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                  <form method="post" class="d-inline" onsubmit="return confirm('Delete this concept?');">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="knowledge_id" value="{{ e.knowledge_id }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

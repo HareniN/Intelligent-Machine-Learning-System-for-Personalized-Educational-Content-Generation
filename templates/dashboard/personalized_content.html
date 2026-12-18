@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}{{ concept.concept }} - Personalized Content{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <span class="badge bg-dark mb-1">{{ concept.subject }} &middot; {{ concept.topic }}</span>
+    <h3 class="mb-0">{{ concept.concept }}</h3>
+  </div>
+  <div class="d-flex gap-2 mt-2 mt-md-0">
+    <form method="post" class="d-inline">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="additional_explanation">
+      <button type="submit" class="btn btn-outline-warning">Request Additional Explanation</button>
+    </form>
+    <a href="{% url 'assessment:take' concept.knowledge_id %}" class="btn btn-primary">Start Adaptive Assessment</a>
+  </div>
+</div>
+
+<!-- Progress Tracker & Adaptation Metadata -->
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="row align-items-center g-3">
+      <div class="col-md-5">
+        <div class="small text-muted mb-1">Concept Mastery Progress ({% widthratio learner_model.proficiency 1 100 %}%)</div>
+        <div class="progress" style="height: 14px;">
+          <div class="progress-bar {% if learner_model.proficiency >= 0.8 %}bg-success{% elif learner_model.proficiency >= 0.5 %}bg-warning{% else %}bg-danger{% endif %}"
+               style="width: {% widthratio learner_model.proficiency 1 100 %}%"></div>
+        </div>
+      </div>
+      <div class="col-md-7 d-flex flex-wrap gap-2 justify-content-md-end">
+        <span class="badge bg-primary">Content Type: {{ content.get_content_type_display }}</span>
+        <span class="badge {% if content.difficulty_level == 'high' %}bg-danger{% elif content.difficulty_level == 'medium' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+          Difficulty: {{ content.difficulty_level|title }}
+        </span>
+        <span class="badge bg-secondary">State: {{ learner_model.get_learner_state_display }}</span>
+        <span class="badge bg-light text-dark border">Mode: {{ content.generation_mode }}</span>
+      </div>
+    </div>
+    {% if learner_model.prerequisite_status != 'met' and concept.prerequisite %}
+      <div class="alert alert-warning mt-3 mb-0 py-2 small">
+        <strong>Prerequisite Alert:</strong> Your prerequisite concept
+        <a href="{% url 'dashboard:personalized_content' concept.prerequisite.knowledge_id %}">{{ concept.prerequisite.concept }}</a>
+        is currently marked as <strong>{{ learner_model.get_prerequisite_status_display }}</strong>.
+      </div>
+    {% endif %}
+    {% if content.status == 'pending' %}
+      <div class="alert alert-info mt-3 mb-0 py-2 small">
+        This generated content is flagged for teacher review ({{ content.validation_issues|join:", " }}).
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Explanation & Worked Example -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-header">Personalized Explanation</div>
+      <div class="card-body content-block">{{ content.explanation }}</div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header">Worked Example</div>
+      <div class="card-body">
+        <div class="code-example">{{ content.example }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Practice Questions Preview -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Guided Practice Questions ({{ content.difficulty_level|title }} Level)</span>
+    <a href="{% url 'assessment:take' concept.knowledge_id %}" class="btn btn-sm btn-primary">Answer in Timed Assessment</a>
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      {% for q in content.practice_questions %}
+        <div class="col-md-4">
+          <div class="border rounded p-3 h-100">
+            <div class="fw-semibold mb-2">Q{{ forloop.counter }}. {{ q.text }}</div>
+            <ul class="small ps-3 mb-2">
+              {% for opt in q.options %}
+                <li>{{ opt }}</li>
+              {% endfor %}
+            </ul>
+            <details class="small text-muted">
+              <summary>Show Answer &amp; Explanation</summary>
+              <div class="mt-1"><strong>Answer:</strong> {{ q.correct_answer }}</div>
+              <div>{{ q.explanation }}</div>
+            </details>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted mb-0">No preview questions generated.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Summary & Remedial Activity -->
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-header">Key Summary</div>
+      <div class="card-body content-block">{{ content.summary }}</div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-header">Remedial / Reinforcement Activity</div>
+      <div class="card-body content-block">{{ content.remedial_activity }}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

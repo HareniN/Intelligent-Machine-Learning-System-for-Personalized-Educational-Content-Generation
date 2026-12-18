@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}IML Personalized Learning System{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'dashboard:home' %}">
+      AdaptiveEdu ML
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      {% if user.is_authenticated %}
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        {% if user.role == 'learner' %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:learner_dashboard' %}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:subject_select' %}">Subjects &amp; Topics</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:progress_report' %}">Progress Report</a></li>
+        {% elif user.role == 'teacher' %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:teacher_dashboard' %}">Learners</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:teacher_analytics' %}">Knowledge Gap Analytics</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:teacher_content_review' %}">Content Review</a></li>
+        {% elif user.role == 'admin' %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_dashboard' %}">System Performance</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_users' %}">Manage Users</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_knowledge_base' %}">Knowledge Base</a></li>
+        {% endif %}
+      </ul>
+      <div class="d-flex align-items-center gap-3 text-light">
+        <span class="badge bg-primary text-uppercase">{{ user.get_role_display }}</span>
+        <span class="small">{{ user.full_name|default:user.email }}</span>
+        <a href="{% url 'accounts:logout' %}" class="btn btn-outline-light btn-sm">Logout</a>
+      </div>
+      {% else %}
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:register' %}">Register</a></li>
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4 flex-grow-1">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-white border-top py-3 mt-auto">
+  <div class="container d-flex flex-wrap justify-content-between small text-muted">
+    <span>Intelligent Machine Learning System for Personalized Educational Content Generation</span>
+    <span>Adaptive Learning Platform</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

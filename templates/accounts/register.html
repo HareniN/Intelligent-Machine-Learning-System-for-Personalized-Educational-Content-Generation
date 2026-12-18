@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Register - AdaptiveEdu ML{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header py-3">
+        <h5 class="mb-0">Create Account</h5>
+      </div>
+      <div class="card-body p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors.0 }}</div>
+          {% endif %}
+          {% for field in form %}
+            <div class="mb-3 reg-field-group" data-field-name="{{ field.name }}">
+              <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+        <p class="text-center small mt-3 mb-0">
+          Already registered? <a href="{% url 'accounts:login' %}">Sign in here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const roleSelect = document.getElementById("id_register_role");
+  const learnerFields = ["subject", "grade_level"];
+  const teacherFields = ["department"];
+
+  function syncFields() {
+    if (!roleSelect) return;
+    const isTeacher = roleSelect.value === "teacher";
+    document.querySelectorAll(".reg-field-group").forEach((el) => {
+      const name = el.getAttribute("data-field-name");
+      if (learnerFields.includes(name)) {
+        el.style.display = isTeacher ? "none" : "block";
+      } else if (teacherFields.includes(name)) {
+        el.style.display = isTeacher ? "block" : "none";
+      }
+    });
+  }
+
+  if (roleSelect) {
+    roleSelect.addEventListener("change", syncFields);
+    syncFields();
+  }
+});
+</script>
+{% endblock %}

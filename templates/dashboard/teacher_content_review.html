@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Teacher Content Review{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="mb-1">Generated Content Review</h3>
+    <p class="text-muted mb-0">Approve or reject AI/template-generated educational content and leave learner feedback.</p>
+  </div>
+  <div class="btn-group">
+    <a href="?status=all" class="btn btn-outline-dark {% if status_filter == 'all' %}active{% endif %}">All</a>
+    <a href="?status=pending" class="btn btn-outline-warning {% if status_filter == 'pending' %}active{% endif %}">Pending</a>
+    <a href="?status=approved" class="btn btn-outline-success {% if status_filter == 'approved' %}active{% endif %}">Approved</a>
+    <a href="?status=rejected" class="btn btn-outline-danger {% if status_filter == 'rejected' %}active{% endif %}">Rejected</a>
+  </div>
+</div>
+
+<div class="vstack gap-3">
+  {% for item in contents %}
+  <div class="card">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center">
+      <div>
+        <strong>#{{ item.content_id }} &middot; {{ item.concept.concept }}</strong>
+        <span class="badge bg-secondary ms-1">{{ item.content_type }}</span>
+        <span class="badge bg-info text-dark">{{ item.difficulty_level }}</span>
+        {% if item.learner %}<span class="small text-muted ms-2">Learner: {{ item.learner.name }}</span>{% endif %}
+      </div>
+      <span class="badge {% if item.status == 'approved' %}bg-success{% elif item.status == 'rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+        {{ item.get_status_display }}
+      </span>
+    </div>
+    <div class="card-body">
+      {% if item.validation_issues %}
+        <div class="alert alert-warning py-2 small">
+          <strong>Validation Issues:</strong> {{ item.validation_issues|join:"; " }}
+        </div>
+      {% endif %}
+      <p class="small mb-2"><strong>Explanation:</strong> {{ item.explanation|truncatechars:350 }}</p>
+      <p class="small mb-3"><strong>Example:</strong> {{ item.example|truncatechars:250 }}</p>
+      <form method="post" class="row g-2 align-items-center">
+        {% csrf_token %}
+        <input type="hidden" name="content_id" value="{{ item.content_id }}">
+        <div class="col-md-8">
+          <input type="text" name="teacher_feedback" class="form-control form-control-sm"
+                 value="{{ item.teacher_feedback }}" placeholder="Add feedback comment for learner or system...">
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+          <button type="submit" name="decision" value="approve" class="btn btn-sm btn-success flex-fill">Approve</button>
+          <button type="submit" name="decision" value="reject" class="btn btn-sm btn-danger flex-fill">Reject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+  <div class="alert alert-info">No content items match this filter.</div>
+  {% endfor %}
+</div>
+{% endblock %}

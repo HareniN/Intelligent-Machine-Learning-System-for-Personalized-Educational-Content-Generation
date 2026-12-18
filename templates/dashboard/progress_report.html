@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Progress Report - AdaptiveEdu ML{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="mb-1">Learner Progress Report</h3>
+    <p class="text-muted mb-0">{{ learner.name }} &middot; {{ learner.subject }} &middot; {{ learner.grade_level }}</p>
+  </div>
+  <div class="text-end">
+    <div class="small text-muted">Overall Mastery</div>
+    <div class="stat-value text-primary">{{ overall_pct }}%</div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header">Concept-Wise Mastery</div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Concept</th>
+                <th>Proficiency</th>
+                <th>State</th>
+                <th>Prerequisite</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in learner_models %}
+              <tr>
+                <td>
+                  <strong>{{ m.concept.concept }}</strong>
+                  <div class="small text-muted">{{ m.concept.topic }}</div>
+                </td>
+                <td>{% widthratio m.proficiency 1 100 %}%</td>
+                <td>
+                  <span class="badge {% if m.learner_state == 'mastered' %}bg-success{% elif m.learner_state == 'partially_understood' %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                    {{ m.get_learner_state_display }}
+                  </span>
+                </td>
+                <td>{{ m.get_prerequisite_status_display }}</td>
+                <td>
+                  <a href="{% url 'dashboard:personalized_content' m.concept.knowledge_id %}" class="btn btn-sm btn-outline-primary">Study</a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="5" class="text-center py-3 text-muted">No concept records yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card mb-4">
+      <div class="card-header text-danger">Knowledge Gaps ({{ knowledge_gaps|length }})</div>
+      <div class="card-body">
+        {% for gap in knowledge_gaps %}
+          <div class="mb-2 pb-2 border-bottom">
+            <strong>{{ gap.concept.concept }}</strong> ({% widthratio gap.proficiency 1 100 %}%)
+            {% if gap.misconception %}<div class="small text-danger">{{ gap.misconception }}</div>{% endif %}
+          </div>
+        {% empty %}
+          <p class="text-success mb-0">No knowledge gaps detected.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header">Recommendations</div>
+      <div class="card-body">
+        {% for rec in recommendations %}
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <div class="fw-semibold small">{{ rec.concept_name }}</div>
+              <div class="text-muted" style="font-size: 0.78rem;">{{ rec.reason }}</div>
+            </div>
+            <a href="{% url 'dashboard:personalized_content' rec.knowledge_id %}" class="btn btn-sm btn-outline-primary">Go</a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Teacher Feedback</div>
+      <div class="card-body">
+        {% for item in teacher_feedback_items %}
+          <div class="mb-2 pb-2 border-bottom small">
+            <strong>{{ item.concept.concept }}</strong> ({{ item.get_status_display }}):
+            <p class="mb-0 text-muted">{{ item.teacher_feedback }}</p>
+          </div>
+        {% empty %}
+          <p class="text-muted small mb-0">No teacher feedback comments yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Recent Assessment Scores</div>
+  <div class="card-body p-0">
+    <table class="table table-sm mb-0">
+      <thead class="table-light">
+        <tr><th>Topic</th><th>Concept</th><th>Score</th><th>Time Taken</th><th>Attempts</th><th>Misconception</th></tr>
+      </thead>
+      <tbody>
+        {% for a in recent_assessments %}
+        <tr>
+          <td>{{ a.topic }}</td>
+          <td>{{ a.question.concept.concept }}</td>
+          <td>{{ a.score }}%</td>
+          <td>{{ a.time_taken }}s</td>
+          <td>{{ a.attempts }}</td>
+          <td>{{ a.detected_misconception|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center py-3 text-muted">No assessments recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
