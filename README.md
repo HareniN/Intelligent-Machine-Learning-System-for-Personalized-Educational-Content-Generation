@@ -1,59 +1,207 @@
-## Title of the Project
-Small description about the project like one below
-The integration of a chatbot within a hostel booking system, aimed at streamlining the reservation process for students and improving the overall user experience.
+# AdaptiveEdu ML
+### Intelligent Machine Learning System for Personalized Educational Content Generation
 
-## About
-<!--Detailed Description about the project-->
-Tailored Chatbot for Hostel Booking System is a project designed to integrate a chatbot that leverages advanced natural language processing techniques to understand and respond to user queries to the hostel booking system. Traditional hostel booking processes are often time-consuming and involve manual searches and extensive communication with hostel staff. This project seeks to overcome these challenges by creating an easy-to-use chatbot interface that assists students in addressing inquiries.
+### Live Website
 
-## Features
-<!--List the features of the project as shown below-->
-- Implements advance neural network method.
-- A framework based application for deployment purpose.
-- High scalability.
-- Less time complexity.
-- A specific scope of Chatbot response model, using json data format.
+Website: Visit AdaptiveEdu ML
 
-## Requirements
-<!--List the requirements of the project as shown below-->
-* Operating System: Requires a 64-bit OS (Windows 10 or Ubuntu) for compatibility with deep learning frameworks.
-* Development Environment: Python 3.6 or later is necessary for coding the sign language detection system.
-* Deep Learning Frameworks: TensorFlow for model training, MediaPipe for hand gesture recognition.
-* Image Processing Libraries: OpenCV is essential for efficient image processing and real-time hand gesture recognition.
-* Version Control: Implementation of Git for collaborative development and effective code management.
-* IDE: Use of VSCode as the Integrated Development Environment for coding, debugging, and version control integration.
-* Additional Dependencies: Includes scikit-learn, TensorFlow (versions 2.4.1), TensorFlow GPU, OpenCV, and Mediapipe for deep learning tasks.
+## 1. About the Project
 
-## System Architecture
-<!--Embed the system architecture diagram as shown below-->
+AdaptiveEdu ML is a web-based personalized educational platform developed using Django and Machine Learning techniques.
 
-![Screenshot 2023-11-25 133637](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/a60c11f3-0a11-47fb-ac89-755d5f45c995)
+The system analyzes learners' assessment responses, estimates their knowledge levels, identifies learning gaps, and generates personalized educational content according to their learning needs.
 
+It uses Bayesian Knowledge Tracing (BKT) to estimate concept mastery and adaptive assessment techniques to adjust question difficulty based on learner performance.
 
-## Output
+The platform provides separate dashboards for Learners, Teachers, and Administrators to support personalized learning, academic monitoring, and system management.
 
-<!--Embed the Output picture at respective places as shown below as shown below-->
-#### Output1 - Name of the output
+## 2. Objectives
 
-![Screenshot 2023-11-25 134037](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/8c2b6b5c-5ed2-4ec4-b18e-5b6625402c16)
+- Develop a personalized educational learning platform.
+- Identify individual learner knowledge gaps.
+- Estimate learner knowledge using Bayesian Knowledge Tracing.
+- Adjust assessment difficulty dynamically.
+- Generate educational content based on learner performance.
+- Support teachers in monitoring learner progress.
+- Provide administrators with system management facilities.
 
-#### Output2 - Name of the output
-![Screenshot 2023-11-25 134253](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/5e05c981-05ca-4aaa-aea2-d918dcf25cb7)
+## 3. Key Features
 
-Detection Accuracy: 96.7%
-Note: These metrics can be customized based on your actual performance evaluations.
+### Learner Module
+- Learner registration and login.
+- Subject and topic selection.
+- Personalized educational content.
+- Adaptive assessments.
+- Automatic evaluation of answers.
+- Concept explanations and remedial learning.
+- Individual learning progress reports.
 
+### Teacher Module
+- View learner performance.
+- Monitor knowledge gaps.
+- Analyze learner progress.
+- Review generated educational content.
+- Approve or reject generated content.
+- Provide learner feedback.
 
-## Results and Impact
-<!--Give the results and impact as shown below-->
-The Sign Language Detection System enhances accessibility for individuals with hearing and speech impairments, providing a valuable tool for inclusive communication. The project's integration of computer vision and deep learning showcases its potential for intuitive and interactive human-computer interaction.
+### Administrator Module
+- Manage user accounts.
+- Manage subjects, topics, and concepts.
+- Maintain the knowledge base.
+- Monitor system performance.
+- Manage educational content.
 
-This project serves as a foundation for future developments in assistive technologies and contributes to creating a more inclusive and accessible digital environment.
+### Machine Learning Features
+- Bayesian Knowledge Tracing for knowledge estimation.
+- Adaptive question difficulty selection.
+- Learner performance analysis.
+- Misconception identification.
+- Personalized educational content generation.
 
-## Articles published / References
-1. N. S. Gupta, S. K. Rout, S. Barik, R. R. Kalangi, and B. Swampa, “Enhancing Heart Disease Prediction Accuracy Through Hybrid Machine Learning Methods ”, EAI Endorsed Trans IoT, vol. 10, Mar. 2024.
-2. A. A. BIN ZAINUDDIN, “Enhancing IoT Security: A Synergy of Machine Learning, Artificial Intelligence, and Blockchain”, Data Science Insights, vol. 2, no. 1, Feb. 2024.
+## 4. Technologies Used
 
+| Category | Technologies |
+|---|---|
+| Programming Language | Python 3.11 |
+| Backend Framework | Django 5 |
+| API Framework | Django REST Framework |
+| Frontend | HTML5, CSS3, JavaScript |
+| CSS Framework | Bootstrap 5.3.3 |
+| Machine Learning | Scikit-learn |
+| Natural Language Processing | NLTK |
+| Data Processing | NumPy, Pandas |
+| Model Utilities | Joblib |
+| Data Visualization | Matplotlib |
+| Database | SQLite, PostgreSQL support |
+| Web Server | Gunicorn |
+| Static File Management | WhiteNoise |
+| Environment Configuration | Python-dotenv |
 
+## 5. System Architecture
 
+```text
+              USER INTERFACE
+          HTML / CSS / JavaScript
+             Bootstrap 5
+                   |
+                   v
+             DJANGO BACKEND
+                   |
+        +----------+----------+
+        |          |          |
+        v          v          v
+     Learner    Teacher    Admin
+     Module     Module     Module
+        |          |          |
+        +----------+----------+
+                   |
+                   v
+          MACHINE LEARNING
+                   |
+        +----------+----------+
+        |          |          |
+        v          v          v
+       BKT      Adaptive    NLP-Based
+     Knowledge  Assessment  Analysis
+     Tracking
+        |          |          |
+        +----------+----------+
+                   |
+                   v
+       PERSONALIZED CONTENT
+             GENERATION
+                   |
+                   v
+                DATABASE
+```
 
+## 6. Working Process
+
+1. User Registration: Learners register and log in to the platform.
+2. Subject Selection: Learners select their preferred subject and topic.
+3. Knowledge Assessment: The system provides assessment questions.
+4. Response Evaluation: Learner responses are evaluated automatically.
+5. Knowledge Estimation: BKT estimates the learner's concept mastery.
+6. Adaptive Learning: The system adjusts question difficulty according to performance.
+7. Knowledge Gap Identification: The system identifies concepts requiring improvement.
+8. Content Generation: Personalized explanations and remedial activities are generated.
+9. Teacher Review: Teachers can review and manage generated educational content.
+10. Progress Monitoring: Learners and teachers can monitor learning progress.
+
+## 7. Hardware Requirements
+
+- Processor: Intel i3 or above.
+- RAM: Minimum 4 GB.
+- Storage: Minimum 5 GB available space.
+- Internet connection.
+
+## 8. Software Requirements
+
+- Operating System: Windows / Linux.
+- Python 3.11.
+- Visual Studio Code.
+- Django Framework.
+- SQLite / PostgreSQL.
+- Modern web browser.
+
+## 9. Project Structure
+
+```text
+personalized-learning-ml/
+│
+├── accounts/
+├── assessment/
+├── content_engine/
+├── dashboard/
+├── iml_system/
+├── knowledge/
+├── learner_model/
+│
+├── ml_artifacts/
+├── static/
+├── templates/
+│
+├── evaluate.py
+├── manage.py
+├── requirements.txt
+├── Procfile
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## 10. Results and Outputs
+
+The system provides the following outputs:
+
+- Personalized learner dashboards.
+- Adaptive assessment questions.
+- Learner knowledge estimation.
+- Knowledge gap identification.
+- Personalized educational explanations.
+- Teacher content review and feedback.
+- Learner progress reports.
+- Administrator system performance dashboard.
+
+## 11. Future Enhancements
+
+- Integration of advanced AI-based recommendation techniques.
+- Improved learner performance prediction.
+- Additional interactive learning resources.
+- Enhanced analytics and visualization.
+- Mobile-friendly learning experience.
+- Integration with additional educational resources.
+
+## 12. References
+
+1. Corbett, A. T., and Anderson, J. R. (1994). Knowledge Tracing: Modeling the Acquisition of Procedural Knowledge.
+2. Django Documentation: https://docs.djangoproject.com/
+3. Scikit-learn Documentation: https://scikit-learn.org/stable/
+4. NLTK Documentation: https://www.nltk.org/
+5. Bootstrap Documentation: https://getbootstrap.com/docs/
+
+## 13. Conclusion
+
+AdaptiveEdu ML demonstrates how Machine Learning and web technologies can be combined to create a personalized educational platform.
+
+By estimating learner knowledge, adapting assessments, identifying misconceptions, and generating personalized educational content, the system aims to make learning more effective and responsive to individual learner needs.
